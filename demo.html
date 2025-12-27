@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ELA Image Detection</title>
+</head>
+<body>
+    <h2>Upload an Image for ELA</h2>
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="image" required>
+        <button type="submit">Upload</button>
+    </form>
+
+    {% if ela_image %}
+    <h3>ELA Result:</h3>
+    <img src="{{ url_for('static_files', filename=ela_image) }}" width="500">
+    {% endif %}
+</body>
+</html>

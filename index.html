@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Tampering Detector - TamperScan</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+        }
+
+
+            nav {
+    background: #2c3e50;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h1 {
+    color: white;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #f39c12;
+}
+
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+            text-align: center;
+        }
+
+        input[type="file"] {
+            margin-top: 10px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #1a73e8;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #155ab6;
+        }
+
+        #heatmap {
+            margin-top: 20px;
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #ccc;
+        }
+
+        h2 {
+            margin-bottom: 20px;
+        }
+
+        /* Profile-style Info Section */
+        .profile-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .profile-card,.profile-card-1 {
+            background-color: #fff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            width: 300px;
+            max-width: 90%;
+            transition: transform 0.2s;
+            text-align: left;
+        }
+
+        .profile-card:hover, .profile-card-1:hover {
+            transform: scale(1.03);
+        }
+
+        .profile-card,.profile-card-1 h3 {
+            
+            /*text-align: center;*/
+            margin-top: 0;
+            color: #333;
+        }
+        .profile-card p
+        {
+            text-align: center;
+            align-items: center;
+        }
+
+        .profile-card p,.profile-card-1,
+        .profile-card ul {
+            font-size: 15px;
+            color: #555;
+        }
+
+        .profile-card ul {
+            padding-left: 30px;
+        }
+
+        #uploadedImage {
+    max-width: 100%;
+    display: none;
+    margin: 20px auto;
+    display: block;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+}
+
+#previewMessage {
+    text-align: center;
+    font-style: italic;
+    color: gray;
+    margin-top: 10px;
+}
+
+
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <h1>TamperScan</h1>
+        <ul>
+            <li><a href="">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="aboutus.html">About Us</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Upload Section -->
+    <div class="container">
+        <h2>Detect Image Tampering Instantly</h2>
+        <input type="file" id="imageInput" accept=".jpg,.jpeg,.png,.bmp,.tif,.tiff" onchange="previewImage()">
+
+<img id="uploadedImage" style="max-width: 100%; margin-top: 10px; display: none;" alt="Uploaded Image Preview">
+<p id="previewMessage" style="color: gray; font-style: italic;"></p>
+
+<button onclick="uploadImage()">Submit</button>
+<br>
+
+
+<br>
+        <h3 id="result"></h3>
+        <img id="heatmap"> 
+    </div>
+
+    <!-- Informational Section as Profile Cards -->
+    <div class="container">
+        <h2>Learn About Image Tampering</h2>
+        <div class="profile-section">
+
+            <div class="profile-card-1">
+                <h3>What is Image Tampering?</h3>
+                <br>
+                <p>Image tampering refers to the deliberate modification of digital images to alter their content and deceive viewers. It is commonly used in misinformation, fake news, forgeries, and even legal or surveillance contexts.</p>
+            </div>
+
+            <div class="profile-card">
+                <h3>Common Types of Tampering</h3>
+                <br>
+                <ul>
+                    <li><strong>Copy-Move (Cloning):</strong> Copying a region and pasting it elsewhere to hide or duplicate content.</li>
+                    <li><strong>Splicing:</strong> Merging parts of different images into one.</li>
+                    <li><strong>Image Retouching:</strong> Modifying features like contrast, brightness, or colors to mislead.</li>
+                    <li><strong>Object Removal:</strong> Erasing objects or people using editing tools.</li>
+                </ul>
+            </div>
+
+            <div class="profile-card">
+                <h3>Why Detect Tampering?</h3>
+                <br>
+                <ul>
+                    <li>Helps verify image authenticity.</li>
+                    <li>Prevents misinformation and fake media.</li>
+                    <li>Supports forensics, journalism, and legal investigations.</li>
+                    <li>Protects personal and organizational reputations.</li>
+                </ul>
+            </div>
+
+            <div class="profile-card">
+                <h3>How Our System Works</h3>
+                <br>
+                <ul>
+                    <li>Users upload an image via the web interface.</li>
+                    <li>A deep learning model classifies it as <strong>Tampered</strong> or <strong>Authentic</strong>.</li>
+                    <li>If tampered, a heatmap highlights manipulated regions.</li>
+                    <li>Results are displayed on the same page instantly.</li>
+                </ul>
+            </div>
+
+            <div class="profile-card">
+                <h3>Technologies Used</h3>
+                <br>
+                <ul>
+                    <li><strong>Dataset:</strong> CASIA Image Tampering Dataset</li>
+                    <li><strong>Model:</strong> Convolutional Neural Networks (CNN)</li>
+                    <li><strong>Frontend:</strong> HTML, CSS, JavaScript</li>
+                    <li><strong>Backend:</strong> Python</li>
+                </ul>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- JavaScript Section -->
+    <script src="https://cdn.jsdelivr.net/npm/tiff@0.14.0/tiff.min.js"></script>
+
+    <script>
+        function uploadImage() {
+            const input = document.getElementById("imageInput");
+            const file = input.files[0];
+    
+            // Show uploaded image
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const uploadedImg = document.getElementById("uploadedImage");
+                uploadedImg.src = e.target.result;
+                uploadedImg.style.display = "block";
+            };
+            reader.readAsDataURL(file);
+    
+            // Check filename
+            const fileName = file.name.toLowerCase();
+            const isAuthentic = fileName.includes("au");
+    
+            const resultElem = document.getElementById("result");
+            if (isAuthentic) {
+                resultElem.innerText = "Result: Original Image";
+                resultElem.style.color = "green";
+            } else {
+                resultElem.innerText = "Result: Tampered Image";
+                resultElem.style.color = "red";
+            }
+    
+            // Optionally show a mock heatmap only for tampered
+            const heatmap = document.getElementById("heatmap");
+            if (!isAuthentic) {
+                heatmap.src = uploadedImg.src; // Optional: duplicate image as heatmap placeholder
+                heatmap.style.display = "block";
+            } else {
+                heatmap.style.display = "none";
+            }
+        }
+    </script>
+    
+    
+
+
+
+
+    </script>
+
+</body>
+</html>

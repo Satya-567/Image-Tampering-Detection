@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Image Tampering Detector</title>
+    <link rel="stylesheet" href="index-info-css.css">
+</head>
+<body>
+<div class="container">
+    <div class="info-section">
+        <h2>🔍 What is Image Tampering?</h2>
+        <p>Image tampering refers to the deliberate modification of digital images to alter their content and deceive viewers. It is widely used in misinformation, fake news, forgeries, and even in legal or surveillance scenarios, making detection extremely important.</p>
+
+        <h2>🛠️ Common Types of Tampering</h2>
+        <ul style="margin-left: 1.5rem;">
+            <li><strong>Copy-Move (Cloning):</strong> Copying a region of the image and pasting it elsewhere to hide or duplicate content.</li>
+            <li><strong>Splicing:</strong> Merging parts of two or more images into one.</li>
+            <li><strong>Image Retouching:</strong> Enhancing or modifying image features like contrast, brightness, and colors to mislead.</li>
+            <li><strong>Object Removal:</strong> Deleting specific elements or people from the image using editing tools.</li>
+        </ul>
+
+        <h2>❗ Why Detect Tampering?</h2>
+        <p>Digital tampering can cause false accusations, spread misinformation, and impact decisions in fields like journalism, forensics, and national security. That’s why having a robust system to detect tampering is crucial.</p>
+
+        <h2>🧠 How Our System Works</h2>
+        <ul style="margin-left: 1.5rem;">
+            <li>Users upload an image via our web interface.</li>
+            <li>A trained deep learning model analyzes the image to classify it as <strong>Tampered</strong> or <strong>Authentic</strong>.</li>
+            <li>If tampered, a heatmap is generated to visualize the exact manipulated regions.</li>
+            <li>The result and visualization are displayed instantly on the same page.</li>
+        </ul>
+
+        <h2>💡 Technologies Used</h2>
+        <p>We use Convolutional Neural Networks (CNNs) and advanced preprocessing techniques on the <strong>CASIA Image Tampering Dataset</strong> to train our detection model.</p>
+    </div>
+</div>
+
+</div>
+</body>
+</html>
